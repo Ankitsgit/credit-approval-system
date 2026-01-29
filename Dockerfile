@@ -1,29 +1,45 @@
+# # FROM python:3.11-slim
+
+# # ENV PYTHONDONTWRITEBYTECODE 1
+# # ENV PYTHONUNBUFFERED 1
+
+# # WORKDIR /app
+
+# # COPY requirements.txt .
+
+# # RUN pip install --upgrade pip
+# # RUN pip install -r requirements.txt
+
+# # COPY . .
+
+# # CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 # FROM python:3.11-slim
 
-# ENV PYTHONDONTWRITEBYTECODE 1
-# ENV PYTHONUNBUFFERED 1
+# ENV PYTHONDONTWRITEBYTECODE=1
+# ENV PYTHONUNBUFFERED=1
 
 # WORKDIR /app
 
-# COPY requirements.txt .
+# COPY requirements.txt /app/
 
-# RUN pip install --upgrade pip
-# RUN pip install -r requirements.txt
+# RUN pip install --no-cache-dir -r requirements.txt
 
-# COPY . .
+# COPY . /app/
 
-# CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
 FROM python:3.11-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY requirements.txt /app/
+RUN apt-get update && apt-get install -y netcat-openbsd
 
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . /app/
+COPY . .
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+RUN chmod +x entrypoint.sh
+
+CMD ["sh", "entrypoint.sh"]
+
+

@@ -1,18 +1,43 @@
-# version: '3.9'
+
+# version: "3.9"
 
 # services:
+#   db:
+#     image: postgres:15
+#     environment:
+#       POSTGRES_DB: credit_db
+#       POSTGRES_USER: credit_user
+#       POSTGRES_PASSWORD: credit_pass
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+
 #   web:
 #     build: .
-#     command: python manage.py runserver 0.0.0.0:8000
+#     command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
 #     volumes:
 #       - .:/app
 #     ports:
 #       - "8000:8000"
+#     depends_on:
+#       - db
+#     environment:
+#       - DB_NAME=credit_db
+#       - DB_USER=credit_user
+#       - DB_PASSWORD=credit_pass
+#       - DB_HOST=db
+#       - DB_PORT=5432
+
+# volumes:
+#   postgres_data:
 version: "3.9"
 
 services:
   db:
     image: postgres:15
+    container_name: credit_db
+    restart: always
     environment:
       POSTGRES_DB: credit_db
       POSTGRES_USER: credit_user
@@ -24,7 +49,9 @@ services:
 
   web:
     build: .
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    container_name: credit_web
+    restart: always
+    command: sh entrypoint.sh
     volumes:
       - .:/app
     ports:
@@ -32,11 +59,12 @@ services:
     depends_on:
       - db
     environment:
-      - DB_NAME=credit_db
-      - DB_USER=credit_user
-      - DB_PASSWORD=credit_pass
-      - DB_HOST=db
-      - DB_PORT=5432
+      DB_NAME: credit_db
+      DB_USER: credit_user
+      DB_PASSWORD: credit_pass
+      DB_HOST: db
+      DB_PORT: 5432
 
 volumes:
   postgres_data:
+

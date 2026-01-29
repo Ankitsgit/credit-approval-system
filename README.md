@@ -66,17 +66,17 @@ dd credit-approval-system
 docker compose up --build
 ```
 
-### Apply migrations and load data:
+<!-- ### Apply migrations and load data:
 ```bash
 docker compose exec web python manage.py migrate
 docker compose exec web python manage.py load_data
 docker compose exec web python manage.py createsuperuser
-```
+``` -->
 
-### Access services:
+# Access Services
+
 - **API Base:** [http://localhost:8000](http://localhost:8000)
 - **Admin Panel:** [http://localhost:8000/admin](http://localhost:8000/admin)
-
 
 # 📌 API Endpoints
 
