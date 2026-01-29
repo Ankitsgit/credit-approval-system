@@ -1,0 +1,1 @@
+from core.services.emi_service import calculate_emi
